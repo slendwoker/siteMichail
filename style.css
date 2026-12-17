@@ -1,0 +1,718 @@
+
+/* ==========================
+   ОСНОВНЫЕ НАСТРОЙКИ
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #111111;
+    --block: #1c1c1c;
+    --block-light: #252525;
+    --gold: #d6b46a;
+    --gold-light: #f0d99c;
+    --white: #f5f2eb;
+    --gray: #aaa69e;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background: var(--gold);
+    color: #111;
+}
+
+
+/* ==========================
+   ШАПКА
+========================== */
+
+.header {
+    height: 80px;
+    padding: 0 9%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(17, 17, 17, 0.94);
+    border-bottom: 1px solid rgba(214, 180, 106, 0.2);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: -1px;
+    transition: .3s;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.logo:hover {
+    color: var(--gold);
+}
+
+.navigation {
+    display: flex;
+    gap: 35px;
+}
+
+.navigation a {
+    color: var(--gray);
+    font-size: 14px;
+    position: relative;
+    transition: .3s;
+}
+
+.navigation a::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--gold);
+    transition: width .3s;
+}
+
+.navigation a:hover {
+    color: var(--gold);
+}
+
+.navigation a:hover::after {
+    width: 100%;
+}
+
+
+/* ==========================
+   ГЛАВНЫЙ ЭКРАН
+========================== */
+
+.welcome {
+    min-height: 620px;
+    padding: 75px 12%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+
+    background:
+        radial-gradient(
+            circle at 80% 45%,
+            rgba(214, 180, 106, 0.12),
+            transparent 35%
+        ),
+        #151515;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Декоративный круг */
+
+.welcome::before {
+    content: "";
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    border: 1px solid rgba(214, 180, 106, 0.15);
+    border-radius: 50%;
+
+    right: 8%;
+    top: 12%;
+
+    pointer-events: none;
+}
+
+.welcome-text {
+    max-width: 520px;
+    position: relative;
+    z-index: 2;
+
+    animation: slideLeft 1s ease;
+}
+
+.small-title {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    margin-bottom: 18px;
+}
+
+.welcome h1 {
+    font-size: clamp(60px, 8vw, 95px);
+    line-height: 1;
+    letter-spacing: -5px;
+
+    margin-bottom: 25px;
+}
+
+.welcome h1 span {
+    color: var(--gold);
+}
+
+.welcome-description {
+    color: var(--gray);
+    font-size: 17px;
+
+    max-width: 450px;
+    margin-bottom: 35px;
+}
+
+.more-button {
+    display: inline-block;
+
+    padding: 13px 25px;
+
+    background: var(--gold);
+    color: #151515;
+
+    border-radius: 4px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: .3s;
+}
+
+.more-button:hover {
+    background: var(--gold-light);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 8px 25px rgba(214, 180, 106, 0.25);
+}
+
+
+/* ==========================
+   ГЛАВНОЕ ФОТО
+========================== */
+
+.welcome-image {
+    width: 340px;
+    height: 410px;
+
+    flex-shrink: 0;
+    overflow: hidden;
+
+    border-radius: 8px;
+    border: 1px solid rgba(214, 180, 106, 0.45);
+
+    position: relative;
+    z-index: 2;
+
+    animation: slideRight 1s ease;
+
+    box-shadow:
+        15px 15px 0 rgba(214, 180, 106, 0.12),
+        0 15px 40px rgba(0, 0, 0, 0.5);
+
+    transition: .4s;
+}
+
+.welcome-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 25%;
+
+    transition: transform .6s;
+}
+
+.welcome-image:hover {
+    border-color: var(--gold);
+    transform: translateY(-7px);
+}
+
+.welcome-image:hover img {
+    transform: scale(1.06);
+}
+
+
+/* ==========================
+   ОБЩИЕ СЕКЦИИ
+========================== */
+
+.section {
+    padding: 90px 12%;
+}
+
+.section-title {
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 42px;
+    letter-spacing: -1px;
+}
+
+.section-title h2::after {
+    content: ".";
+    color: var(--gold);
+}
+
+.section-title .small-title {
+    margin-bottom: 10px;
+}
+
+
+/* ==========================
+   О СЕБЕ
+========================== */
+
+.about {
+    background: #111111;
+}
+
+.about-content {
+    display: grid;
+
+    grid-template-columns: 1.3fr .7fr;
+
+    align-items: center;
+    gap: 65px;
+}
+
+.about-text > p,
+.interests-content > p,
+.personality-text,
+.future > p,
+.project > p {
+    color: var(--gray);
+    font-size: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+/* Информация */
+
+.info-list {
+    margin-top: 30px;
+    border-top: 1px solid #39352d;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #39352d;
+
+    font-size: 13px;
+
+    transition: .3s;
+}
+
+.info-item:hover {
+    padding-left: 10px;
+    background: rgba(214, 180, 106, 0.04);
+}
+
+.info-item span {
+    color: #99948a;
+}
+
+.info-item strong {
+    color: var(--gold-light);
+    text-align: right;
+    font-weight: 500;
+}
+
+
+/* Вторая фотография */
+
+.about-photo {
+    background: var(--block);
+
+    padding: 12px;
+
+    border: 1px solid #39352d;
+    border-radius: 8px;
+
+    transition: .4s;
+}
+
+.about-photo:hover {
+    transform: rotate(0deg) scale(1.03);
+
+    border-color: var(--gold);
+
+    box-shadow:
+        0 10px 35px rgba(214, 180, 106, 0.12);
+}
+
+.about-photo img {
+    display: block;
+
+    width: 100%;
+    height: 290px;
+
+    object-fit: cover;
+    object-position: center 25%;
+
+    border-radius: 4px;
+}
+
+.about-photo p {
+    padding: 12px 4px 3px;
+
+    color: var(--gray);
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* ==========================
+   ИНТЕРЕСЫ
+========================== */
+
+.interests {
+    background: #1a1a1a;
+}
+
+.interests-content {
+    max-width: 850px;
+}
+
+.interest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+.interest-tags span {
+    display: inline-block;
+
+    background: #252525;
+    color: var(--gold-light);
+
+    border: 1px solid #39352d;
+
+    padding: 10px 19px;
+
+    border-radius: 5px;
+
+    font-size: 13px;
+
+    transition: .3s;
+}
+
+.interest-tags span:hover {
+    background: var(--gold);
+    color: #111;
+
+    border-color: var(--gold);
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 6px 15px rgba(214, 180, 106, 0.15);
+}
+
+
+/* ==========================
+   ХАРАКТЕР
+========================== */
+
+.personality {
+    background:
+        linear-gradient(
+            110deg,
+            #202020,
+            #151515
+        );
+
+    border-top: 1px solid #39352d;
+    border-bottom: 1px solid #39352d;
+}
+
+.personality-text {
+    max-width: 850px;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* ==========================
+   ДОСТИЖЕНИЯ И ПРОЕКТ
+========================== */
+
+.future,
+.project {
+    min-height: 280px;
+}
+
+.future {
+    background: #111;
+}
+
+.project {
+    background: #1a1a1a;
+}
+
+
+/* ==========================
+   ПОДВАЛ
+========================== */
+
+.footer {
+    padding: 50px 12% 20px;
+
+    background: #0b0b0b;
+
+    border-top: 1px solid rgba(214, 180, 106, 0.3);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 30px;
+
+    padding-bottom: 35px;
+}
+
+.footer-top p {
+    color: var(--gray);
+    font-size: 13px;
+
+    margin-top: 8px;
+}
+
+.footer .logo span {
+    color: var(--gold);
+}
+
+.socials {
+    display: flex;
+    gap: 25px;
+}
+
+.socials a {
+    color: var(--gray);
+    font-size: 14px;
+
+    transition: .3s;
+}
+
+.socials a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid #333;
+
+    padding-top: 18px;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #777;
+    font-size: 12px;
+}
+
+.footer-bottom a {
+    color: var(--gold);
+    transition: .3s;
+}
+
+.footer-bottom a:hover {
+    letter-spacing: 1px;
+}
+
+
+/* ==========================
+   АНИМАЦИИ
+========================== */
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* ==========================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+========================== */
+
+@media (max-width: 700px) {
+
+    .header {
+        height: auto;
+        padding: 15px 6%;
+
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navigation {
+        width: 100%;
+
+        justify-content: center;
+        gap: 17px;
+    }
+
+    .navigation a {
+        font-size: 12px;
+    }
+
+    .welcome {
+        padding: 55px 7%;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 40px;
+    }
+
+    .welcome h1 {
+        font-size: 65px;
+    }
+
+    .welcome-image {
+        width: min(100%, 360px);
+        height: 360px;
+
+        align-self: center;
+    }
+
+    .welcome::before {
+        width: 280px;
+        height: 280px;
+
+        right: -100px;
+        top: 45%;
+    }
+
+    .section {
+        padding: 65px 7%;
+    }
+
+    .section-title h2 {
+        font-size: 34px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-photo {
+        width: min(100%, 360px);
+        justify-self: center;
+    }
+
+    .info-item {
+        font-size: 12px;
+    }
+
+    .footer {
+        padding: 40px 7% 20px;
+    }
+
+    .footer-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .socials {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+}
+
+@media (max-width: 390px) {
+
+    .navigation {
+        gap: 10px;
+    }
+
+    .navigation a {
+        font-size: 11px;
+    }
+
+    .info-item {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .info-item strong {
+        text-align: left;
+    }
+
+}
+
+/* Учитываем настройки уменьшения анимации */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
